@@ -1,0 +1,185 @@
+/* 
+   VARIABLES DE CSS 
+   Definimos los colores base para el MODO OSCURO (por defecto en este caso).
+*/
+:root {
+    --fondo: #0f172a;       /* Azul muy oscuro para el fondo */
+    --acentos: #22c55e;     /* Verde neón */
+    --texto: #f8fafc;       /* Blanco roto */
+    --tarjeta: rgba(30, 41, 59, 0.7); /* Oscuro transparente */
+    --fuente: 'Outfit', sans-serif;
+    --hero-overlay: rgba(15, 23, 42, 0.6);
+}
+
+/* 
+   DETECCIÓN DE MODO CLARO 
+   Esta es la "magia": Si el usuario tiene su sistema en modo claro,
+   estos valores sobrescribirán a los de arriba automáticamente.
+*/
+@media (prefers-color-scheme: light) {
+    :root {
+        --fondo: #f8fafc;       /* Fondo muy claro */
+        --acentos: #16a34a;     /* Verde un poco más oscuro para mejor contraste */
+        --texto: #0f172a;       /* Texto oscuro */
+        --tarjeta: rgba(255, 255, 255, 0.8); /* Blanco transparente */
+        --hero-overlay: rgba(255, 255, 255, 0.4); /* Overlay claro para el hero */
+    }
+}
+
+/* 
+   RESETEO BÁSICO 
+   Eliminamos márgenes que los navegadores ponen por defecto.
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Hace que el tamaño incluya bordes y rellenos */
+}
+
+/* 
+   ESTILOS GENERALES DEL CUERPO 
+*/
+body {
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: var(--fuente);
+    line-height: 1.6; /* Espaciado entre líneas para mejor lectura */
+    overflow-x: hidden; /* Evita que la página se mueva hacia los lados */
+}
+
+/* 
+   HERO SECTION (ENCABEZADO CON IMAGEN) 
+*/
+.hero {
+    height: 80vh; /* Ocupa el 80% de la altura de la pantalla */
+    /* Usamos la variable --hero-overlay para que cambie según el modo */
+    background: linear-gradient(var(--hero-overlay), rgba(15, 23, 42, 0.9)), 
+                url('header.png'); 
+    background-size: cover;     
+    background-position: center; 
+    display: flex;              
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 4rem;      /* Tamaño de letra muy grande */
+    margin-bottom: 1rem;  /* Espacio abajo */
+    color: var(--acentos);
+    text-transform: uppercase; /* Todo en mayúsculas */
+    letter-spacing: 4px;  /* Espacio entre letras */
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+/* 
+   CONTENEDOR PRINCIPAL 
+*/
+.container {
+    max-width: 1100px; /* Ancho máximo para que no se estire demasiado */
+    margin: -50px auto 50px; /* Lo subimos un poco para que pise el hero */
+    padding: 0 20px;
+}
+
+/* 
+   INTRODUCCIÓN 
+*/
+.intro {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.intro h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+/* 
+   GRID DE REGLAS (TABLERO DE TARJETAS) 
+*/
+.rules-grid {
+    display: grid; /* Usamos Grid para crear columnas */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Columnas automáticas */
+    gap: 30px; /* Espacio entre las tarjetas */
+}
+
+/* 
+   ESTILO DE LAS TARJETAS (GLASSMORPHISM) 
+*/
+.rule-card {
+    background: var(--tarjeta);
+    backdrop-filter: blur(10px); /* Efecto de desenfoque detrás de la tarjeta */
+    padding: 40px;
+    border-radius: 20px;       /* Esquinas redondeadas */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Borde sutil */
+    transition: transform 0.3s ease, border-color 0.3s ease; /* Animación suave */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto al pasar el ratón por encima */
+.rule-card:hover {
+    transform: translateY(-10px); /* Sube la tarjeta */
+    border-color: var(--acentos); /* Cambia el color del borde */
+}
+
+.rule-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--acentos);
+    opacity: 0.2; /* Lo hacemos semi-transparente */
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.rule-card h3 {
+    margin-bottom: 15px;
+    color: var(--acentos);
+}
+
+/* 
+   BOTONES 
+*/
+.btn-primary {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 30px;
+    background-color: var(--acentos);
+    color: var(--fondo);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #16a34a; /* Un verde un poco más oscuro al pasar el ratón */
+}
+
+/* 
+   FOOTER (PIE DE PÁGINA) 
+*/
+footer {
+    text-align: center;
+    padding: 40px;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 
+   ANIMACIONES 
+*/
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 1s ease-out;
+}
